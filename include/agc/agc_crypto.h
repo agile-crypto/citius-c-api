@@ -52,6 +52,11 @@ AGC_API agc_rc agc_sign(agc_ctx *ctx, const agc_sign_request *req, agc_sign_resp
 /* Fail-closed twice (D9): see agc_verify_response in agc_crypto_types.h. */
 AGC_API agc_rc agc_verify(agc_ctx *ctx, const agc_verify_request *req, agc_verify_response *resp);
 
+/* Verifies against a public key the caller supplies, under a policy; no key
+ * management is involved. Fail-closed twice as agc_verify (D9). */
+AGC_API agc_rc agc_verify_with_public_key(agc_ctx *ctx, const agc_verify_with_public_key_request *req,
+                                          agc_verify_with_public_key_response *resp);
+
 /* --------------------------------------------------------------------------
  * DigestSign / DigestVerify -- caller supplies a pre-computed digest
  * -------------------------------------------------------------------------- */

@@ -32,12 +32,14 @@ divergences:
       alone.
     scope:
       - Verify
+      - VerifyWithPublicKey
       - DigestVerify
       - VerifyMAC
       - VerifyInit / VerifyUpdate / VerifyFinal
       - VerifyMessageInit / VerifyMessage / VerifyMessageBegin / VerifyMessageNext / VerifyMessageFinal
     functions:
       - agc_verify
+      - agc_verify_with_public_key
       - agc_digest_verify
       - agc_verify_mac
       - agc_verify_final

@@ -12,7 +12,8 @@ installs these headers with it. (Until 2026-11 this repository also contained a 
 it is in the git history before the commit "Make citius-c-api header-only".)
 
 **API version:** 1.0 (`AGC_API_VERSION_*` in `agc_abi.h`, the single version source), a mirror of
-agile-crypto/api v0.3.0.
+agile-crypto/api v0.3.0, plus the two RPCs its `main` has added since (`VerifyWithPublicKey`,
+`ListAllowedAlgorithms`; see `conformance/DESCRIPTOR_PROVENANCE.md`).
 
 ## Layout
 
@@ -75,7 +76,7 @@ side and not the other, and is not listed there, is a bug by definition.
 | Tier | Script | Checks |
 |---|---|---|
 | 1 (vocabulary) | `tier1_vocabulary.py` | every proto enum value ↔ C enumerator, both directions |
-| 1b (surface) | `tier1b_surface.py` | 98 RPCs across 7 services; every RPC ↔ C function, both directions |
+| 1b (surface) | `tier1b_surface.py` | 100 RPCs across 7 services; every RPC ↔ C function, both directions |
 | 1c (fields) | `tier1c_fields.py` | every request/response field has a C counterpart in the service's headers, modulo `DIVERGENCES.yaml` |
 | 1c (oneof tags) | `tier1c_oneof_tags.py` | tagged-union tags match the proto's oneof field numbers |
 | 4 (ABI) | `tier4_abi_baseline.sh` | `abidiff` of an implementation's library against a stored baseline; configure with `-DAGC_ABI_LIB=/path/to/libagilecrypto.so` (skips without it, without a baseline, or without libabigail) |

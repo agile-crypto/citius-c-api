@@ -142,6 +142,49 @@ typedef struct agc_verify_response {
 } agc_verify_response;
 
 /* --------------------------------------------------------------------------
+ * VerifyWithPublicKey -- stateless: the caller supplies the public key
+ * -------------------------------------------------------------------------- */
+
+/* No stored key is involved, so there is no key version and no metadata:
+ * the request names the template the signature was made with and the
+ * policy that authorizes the verification. */
+typedef struct agc_verify_with_public_key_request {
+    size_t                 struct_size;
+    agc_slice              public_key;          /* REQUIRED, borrowed for the call */
+    /* REQUIRED. The one format the selected provider parses for the
+     * template; any other is AGC_ERR_INVALID_ARGUMENT. For citius-rust (and
+     * Go's software provider): AGC_KEY_FORMAT_SPKI for ECDSA and Ed25519,
+     * AGC_KEY_FORMAT_RAW (the FIPS 204 encoding) for ML-DSA. These are the
+     * formats agc_key_info.public_key carries for keys of those templates. */
+    agc_key_format         public_key_format;
+    agc_slice              input;
+    agc_slice              signature;
+    const agc_sign_params *params;              /* REQUIRED -- must match signing; the template
+                                                   must declare Verify for the scope it implies */
+    const char            *template_id;         /* REQUIRED */
+    const char            *policy_name;         /* REQUIRED */
+    const char            *provider_id;         /* NULL => the best provider for the template */
+    agc_kv_list            provider_configuration;
+    /* Added to the policy's provider requirements, never relaxing them.
+     * NULL => none. */
+    const agc_provider_requirements *provider_requirements;
+    agc_kv_list            user_context;
+} agc_verify_with_public_key_request;
+
+/* Same verification contract as agc_verify_response (D9, DV-01): `valid` is
+ * 0 before any work, and an invalid signature returns
+ * AGC_ERR_CRYPTO_SIGNATURE_INVALID with `valid` 0. */
+typedef struct agc_verify_with_public_key_response {
+    size_t struct_size;
+    int    valid;                              /* OUT: 0 until proven otherwise (D9) */
+    /* OUT: NUL-terminated. Set once the template and provider are settled
+     * and the key's format is checked, so also when the signature then
+     * proves invalid; "" if the call fails before that. */
+    char   template_id[AGC_TEMPLATE_ID_MAX];   /* the template verified with */
+    char   provider_id[AGC_PROVIDER_ID_MAX];   /* the provider that verified */
+} agc_verify_with_public_key_response;
+
+/* --------------------------------------------------------------------------
  * DigestSign / DigestVerify -- caller supplies a pre-computed digest
  * -------------------------------------------------------------------------- */
 

@@ -77,6 +77,15 @@ AGC_API agc_rc agc_policy_iter_next(agc_policy_iter *it, agc_policy_summary_resp
 AGC_API void   agc_policy_iter_free(agc_policy_iter *it);
 
 /* --------------------------------------------------------------------------
+ * ListAllowedAlgorithms
+ * -------------------------------------------------------------------------- */
+
+/* The templates a policy allows, for a client choosing an algorithm. Read
+ * only, like agc_evaluate_policy. */
+AGC_API agc_rc agc_list_allowed_algorithms(agc_ctx *ctx, const agc_list_allowed_algorithms_request *req,
+                                           agc_list_allowed_algorithms_response *resp);
+
+/* --------------------------------------------------------------------------
  * Policy evaluation
  * -------------------------------------------------------------------------- */
 

@@ -104,7 +104,11 @@ typedef struct agc_read_policy_response {
  * alternative. */
 typedef struct agc_list_policies_request {
     size_t      struct_size;
-    const char *name_prefix;  /* NULL or "" => list all */
+    /* A folder: names are paths separated by '/', and "test" lists every
+     * policy under test/ at any depth ("test/a", "test/x/b"), not "test"
+     * itself and not "testing". Trailing slashes are ignored ("test/" is
+     * "test"). NULL or "" => list all. (citius-core's ListPoliciesWithPrefix.) */
+    const char *name_prefix;
     uint32_t    page_size;    /* 0 => implementation default */
 } agc_list_policies_request;
 
@@ -131,6 +135,35 @@ typedef struct agc_policy_summary_response {
     agc_buf            storage;       /* IN: caller region */
     size_t             storage_used;  /* OUT: bytes consumed, or required */
 } agc_policy_summary_response;
+
+/* --------------------------------------------------------------------------
+ * ListAllowedAlgorithms
+ * -------------------------------------------------------------------------- */
+
+typedef struct agc_list_allowed_algorithms_request {
+    size_t                struct_size;
+    const char           *policy_name;  /* REQUIRED */
+    /* NULL => every template the policy allows. Otherwise only those that
+     * serve this intent, matched as agc_create_key matches its scope_spec. */
+    const agc_scope_spec *filters;
+} agc_list_allowed_algorithms_request;
+
+/* Caller-allocated; see STORAGE CONTRACT. The size query is exact. */
+typedef struct agc_list_allowed_algorithms_response {
+    size_t        struct_size;
+    const char   *policy_name;              /* NUL-terminated, in storage */
+    int64_t       policy_version;           /* the version evaluated; 0 if the service does not know it */
+    /* Template ids the policy allows, in its order of preference. Array of
+     * NUL-terminated strings, all in storage. */
+    const char  **allowed_templates;
+    size_t        allowed_templates_count;
+    /* Templates allowed only for receiving (decryption, signature
+     * verification), never for new operations. Same layout; may be empty. */
+    const char  **legacy_templates;
+    size_t        legacy_templates_count;
+    agc_buf       storage;                  /* IN: caller region */
+    size_t        storage_used;             /* OUT: bytes consumed, or required */
+} agc_list_allowed_algorithms_response;
 
 /* --------------------------------------------------------------------------
  * Policy evaluation

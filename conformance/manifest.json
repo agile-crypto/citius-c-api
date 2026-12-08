@@ -32,7 +32,7 @@
     "CRYPTO_ERROR_UNSPECIFIED": 0
   },
   "crypto_error_code_count": 30,
-  "descriptor_sha256": "fd3978a909eafaa86e2e99d6ea1b32cd0addfb139eb8451cab6a54076df1c27c",
+  "descriptor_sha256": "b45beaee459f1619e4139f05608b8a0c432617e5d9807a90332a2d46af73f154",
   "enum_count": 42,
   "enums": {
     "AeadScope": {

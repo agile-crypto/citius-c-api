@@ -16,19 +16,25 @@ drift.
 | | |
 |---|---|
 | Source repo | `agile-crypto/api` |
-| Source tag | `v0.3.0` (the release citius-api-go v0.3.0, used by citius-core and citius-server) |
-| Source commit | `2eb364a69b5a7ba41d3770af35248f452930a787` |
+| Source tag | none: `main` after `v0.3.0` (no release has these RPCs yet) |
+| Source commit | `7da2c0e9cff65827f23b51266238e7f4c65a9a76` |
 | Source path | `proto/` (files at its top level; recorded under `api/`, see below) |
-| `shasum -a 256 api_descriptor.binpb` | `fd3978a909eafaa86e2e99d6ea1b32cd0addfb139eb8451cab6a54076df1c27c` |
-| Pinned on | 2026-11-04 |
+| `shasum -a 256 api_descriptor.binpb` | `b45beaee459f1619e4139f05608b8a0c432617e5d9807a90332a2d46af73f154` |
+| Pinned on | 2026-11-24 |
 
 `agile-crypto/api` keeps its files at the top of `proto/`, while citius-server
 kept them under `api/`. The descriptor names them `api/...` either way, as
 `tools/gen_agc_types.py` and the conformance checks expect:
 `tools/refresh_descriptor.sh` copies the files under `api/` and rewrites
-their imports of each other. The messages are those of the tag, unchanged.
+their imports of each other. The messages are those of the pinned commit, unchanged.
 
-The previous pin was citius-server `476f9dd` (2026-08-24), one release
+Since `v0.3.0` (`2eb364a`), `main` adds two RPCs and changes no existing
+message: `CryptoService.VerifyWithPublicKey` and
+`CryptoPolicyService.ListAllowedAlgorithms`, plus documentation of the
+field-presence convention. citius-core implements both on its `main`. Repin
+to the release tag that contains `7da2c0e` once there is one.
+
+The pin before `v0.3.0` was citius-server `476f9dd` (2026-08-24), one release
 behind: v0.3.0 adds the digest-hash fields, and v0.2.0 before it about 218
 other breaking changes.
 

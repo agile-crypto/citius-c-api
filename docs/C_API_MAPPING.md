@@ -193,7 +193,7 @@ the C headers with no wire counterpart, and not listed there, is a bug by defini
 
 ## RPC surface
 
-`conformance/rpc_manifest.yaml` is the machine-checked map of all 98 RPCs to their C entry point;
+`conformance/rpc_manifest.yaml` is the machine-checked map of all 100 RPCs to their C entry point;
 `conformance/tier1b_surface.py` verifies it in both directions (every RPC is mapped and declared;
 every plausible entry-point function is mapped to some RPC) as a `ctest` test. See that file
 directly for the full 98-row mapping rather than a second, driftable copy of it here.

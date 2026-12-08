@@ -34,6 +34,7 @@ services:
       Xof: agc_xof
       GenerateRandom: agc_generate_random
       SeedRandom: agc_seed_random
+      VerifyWithPublicKey: agc_verify_with_public_key
 
   StreamingCryptoService:
     header: agc_stream.h
@@ -125,6 +126,7 @@ services:
       ListCryptoPolicies: agc_list_policies
       EvaluatePolicy: agc_evaluate_policy
       BatchEvaluatePolicy: agc_batch_evaluate_policy
+      ListAllowedAlgorithms: agc_list_allowed_algorithms
 
   ProviderService:
     header: agc_provider.h
