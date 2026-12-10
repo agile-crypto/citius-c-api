@@ -7,17 +7,15 @@ description: "Use before changing, reviewing or planning citius-c-api, the heade
 
 ## What this repository is
 
-Snapshot: `citius-c-api` at `528f950`.
 The repository is header-only. It holds the `agc_*` C contract, the vocabulary generator and a conformance suite.
 It builds no library. citius-rust implements the headers and ships `libagilecrypto`.
 Behaviour tests (its C suite, ASan/UBSan, TSan) run in citius-rust, not here.
-The old C stub backend (`src/`), examples and `libagilecrypto.so` build were removed in `6a8baa3`.
-API version is 1.0 (`AGC_API_VERSION_*` in `agc_abi.h`, the single version source).
+The old C stub backend, examples and the `libagilecrypto.so` build were removed when the repository became header-only.
+The API version is `AGC_API_VERSION_*` in `agc_abi.h`, the single version source.
 Only `AGC_MODE_EMBEDDED` is required; an implementation may refuse LOCAL/REMOTE with NOT_IMPLEMENTED.
 
-The pinned descriptor comes from `agile-crypto/api` commit `7da2c0e9cff65827f23b51266238e7f4c65a9a76` (`main` after v0.3.0).
-Its SHA-256 is `b45beaee459f1619e4139f05608b8a0c432617e5d9807a90332a2d46af73f154`; the file and `manifest.json` agree.
-It has 100 RPCs. `api/proto` on main is the same commit, also 100 RPCs.
+The pinned descriptor's source `agile-crypto/api` commit and SHA-256 are recorded in `citius-c-api/conformance/DESCRIPTOR_PROVENANCE.md` (§ Current pin); the file and `manifest.json` agree.
+Compare that commit with `api` main before assuming the headers match the current proto.
 UpdateKeyState, MAC streaming and CancelOperation are core RPCs now; `agc_ext.h` is empty.
 `docs/history/` holds the reconciliation plan and old audits. They are history, not current requirements.
 
@@ -53,7 +51,7 @@ See [architecture](./references/architecture.md) for header dependencies and wha
 8. Read [security](./references/security.md) and [findings](./references/findings.md) for known gaps.
 
 Vocabulary changes go through `tools/gen_agc_types.py`, never header edits. It rewrites `agc_types.h` and `manifest.json` in place.
-For a read-only determinism check, run it on a `git archive` copy; at `528f950` both outputs matched byte for byte.
+For a read-only determinism check, run it on a `git archive` copy; both outputs must match byte for byte.
 A pin bump is a deliberate commit: refresh, regenerate, run conformance, update `DESCRIPTOR_PROVENANCE.md`.
 Changes to conformance cases, `DIVERGENCES.yaml` or an ABI baseline need maintainer review, not agent fixes.
 
@@ -68,10 +66,10 @@ ctest --test-dir build --output-on-failure
 ```
 
 The build compiles every header alone as C99 and C11, and C++11 if a C++ compiler exists, with `-Werror`.
-CTest has 9 entries: `test_abi` and `test_scope_params` as C99 and C11, four conformance scripts, and `tier4_abi`.
-Python 3 needs `protobuf` and `pyyaml`. Without them CMake drops the four conformance tests and CTest stays green.
+CTest registers `test_abi` and `test_scope_params` as C99 and C11, the Python conformance scripts and `tier4_abi`; `ctest -N` lists them.
+Python 3 needs `protobuf` and `pyyaml`. Without them CMake drops the conformance tests and CTest stays green.
 `tier4_abi` exits 0 without libabigail, without `-DAGC_ABI_LIB=...`, or without a baseline; none is committed.
-Checked on 2026-12-10 with CMake 4.5.1, GCC 16.2.1 and Python 3.14.7: 9/9 passed, no C++ compiler, tier4 skipped.
+When this skill was checked, every entry passed; no C++ compiler was present and tier4 skipped.
 There is no CI workflow, git hook or Makefile. Every gate is local.
 See [checks](./references/checks.md) for options, prerequisites and limits.
 

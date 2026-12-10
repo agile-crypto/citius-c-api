@@ -38,12 +38,12 @@
 People and agents working here use these skills, kept in `.agents/skills/`. The factory console
 installs and updates them from the project's catalog by pull request; change them there, not in this repo.
 
-- `agilecrypto-contracts`: Use before planning, changing or reviewing a Citius interface across repositories: public/provider/storage protobuf compatibility, generated bindings, SDK and C ABI consumers, gRPC errors, conformance
-- `citius-c-api-conventions`: Use before changing, reviewing or planning citius-c-api, the header-only agc_* C contract for the Citius API with its pinned descriptor, generator and conformance checks, covering ABI, caller-allocate
-- `citius-proto-sync`: Synchronize Citius protobuf contracts, generated Go/Python binding releases and consumers after a public API, provider or storage proto change. Use to review generation, publishing order, import paths
-- `code-graph`: Use before grepping or reading many files in a repo: build or refresh the repo's graphify knowledge graph and ask it where something is defined, who calls it, what a change affects and how a flow runs
-- `factory-knowledge`: Use at the start of every card and whenever you are unsure what a project wants: where the project's design goals, each repo's facts and rules, the card's own history and your notes live, which one wi
-- `intent-api-design`: Review Citius RPC, message, domain and SDK changes against the intent-based API: scopes, typed parameters, templates, properties, policy and metadata. Use before planning or reviewing public cryptogra
+- `agilecrypto-contracts`: Use before planning, changing or reviewing a Citius interface that crosses repositories: public, provider or storage protobufs, generated bindings, SDK and C consumers, gRPC error mapping and golden rules R1–R6.
+- `citius-c-api-conventions`: Use before changing, reviewing or planning citius-c-api, the header-only agc_* C contract for the Citius API with its pinned descriptor, generator and conformance checks, covering ABI, caller-allocated storage, ownership, error codes, RPC mapping, CMake/CTest and check limits.
+- `citius-proto-sync`: Synchronize Citius protobuf contracts, generated Go/Python binding releases and consumers after a public API, provider or storage proto change. Use to review generation, publishing order, import paths, compatibility and source/output drift.
+- `code-graph`: Use before grepping or reading many files in a repo: build or refresh the repo's graphify knowledge graph and ask it where something is defined, who calls it, what a change affects and how a flow runs; then read only what it points to.
+- `factory-knowledge`: Use at the start of every card and whenever you are unsure what a project wants: where the project's design goals, each repo's facts and rules, the card's own history and your notes live, which one wins, and how to change what agents know (by pull request, never by memory).
+- `intent-api-design`: Review Citius RPC, message, domain and SDK changes against the intent-based API: scopes, typed parameters, templates, properties, policy and metadata. Use before planning or reviewing public cryptographic contracts and their consumers.
 
 ## Rules
 
@@ -74,7 +74,7 @@ There is no CI here: `test` means a local CTest entry, `build` means `cmake --bu
 | CAPI-E1 | Iterator end is AGC_ERR_ITERATOR_EXHAUSTED. Policy denial (`allowed == 0`) and a declined seed (`success == 0`) are AGC_OK. | review |
 | CAPI-V1 | Field-number tags must match the pin and `TAG_REGISTRY`; independent operation-parameter tags stay unregistered. NONE (0) is not explicit NO_PARAMS/NO_OUTPUT. | test/review |
 | CAPI-T1 | Every header compiles alone as C99 and C11, and C++11 when a C++ compiler exists, with `-Wall -Wextra -Wpedantic -Werror`. New headers are picked up by the glob; new layout tests join the list in `tests/CMakeLists.txt`. | build |
-| CAPI-T2 | Configure with Python protobuf and pyyaml installed and expect 9 CTest entries. A missing conformance test or a tier4 "skipping" line is not a pass. | review |
+| CAPI-T2 | Configure with Python protobuf and pyyaml installed and check with `ctest -N` that every conformance script and `tier4_abi` is registered. A missing conformance test or a tier4 "skipping" line is not a pass. | review |
 | CAPI-ST1 | Each header has the SPDX line, an include guard and an `extern "C"` wrapper; no compiler extensions. Comments state ownership, storage and error semantics. | build/review |
 | R3.2 | Never silently drop a request field or setting. A context setting the implementation cannot honour fails with NOT_IMPLEMENTED; an unknown non-zero struct tail fails with ABI_MISMATCH. | review |
 | R5.2 | Keys are non-extractable by default, and once false always false. The headers expose `extractable` only as output; do not add a request knob that weakens this. | review |
@@ -87,7 +87,7 @@ There is no CI here: `test` means a local CTest entry, `build` means `cmake --bu
 | CAPI-19 | Records are descriptive only: their variable-length fields point into the enclosing response's `storage`, and only response types own `storage`/`storage_used`. Responses hold no library-owned strings. | review |
 | CAPI-20 | `AGC_API_VERSION_*` in `agc_abi.h` is the single version source; CMake and pkg-config read it. A pin bump is one deliberate commit: refresh, regenerate, run conformance, update `DESCRIPTOR_PROVENANCE.md`. | review |
 
-Retired at `528f950`: CAPI-2 (no `src/` layers), CAPI-13 (validation code moved to citius-rust),
+Retired when the repository became header-only: CAPI-2 (no `src/` layers), CAPI-13 (validation code moved to citius-rust),
 CAPI-15 (no stub crypto), R2.8 (no library code that could exit or abort).
 
 More rules: `.agents/skills/agilecrypto-contracts/RULES.md`.
