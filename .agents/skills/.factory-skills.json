@@ -1,0 +1,37 @@
+{
+  "managed_by": "factory console",
+  "project": "citius-agent-project",
+  "skills": {
+    "agilecrypto-contracts": {
+      "sha": "main@2026-12-10",
+      "source": "in-house",
+      "hash": "8143a88f9627"
+    },
+    "citius-c-api-conventions": {
+      "sha": "528f950",
+      "source": "in-house",
+      "hash": "ce932ef4a9d2"
+    },
+    "citius-proto-sync": {
+      "sha": "main@2026-12-10",
+      "source": "in-house",
+      "hash": "884f771d37de"
+    },
+    "code-graph": {
+      "sha": "",
+      "source": "in-house",
+      "hash": "2abfb6eff053"
+    },
+    "factory-knowledge": {
+      "sha": "",
+      "source": "in-house",
+      "hash": "ae949441756c"
+    },
+    "intent-api-design": {
+      "sha": "main@2026-12-10",
+      "source": "in-house",
+      "hash": "0e45eb7cbf6a"
+    }
+  },
+  "agents_md": "ca1dc03383f2"
+}
